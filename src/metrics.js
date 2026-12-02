@@ -86,8 +86,9 @@ function findAlerts(rows, asOf) {
 /**
  * Everything the page's top half needs for one filter selection.
  * The comparison period is the same number of days just before `from`.
+ * Alerts always cover every service: the banner is "anything wrong anywhere".
  */
-function summarize(rows, { service, from, to } = {}) {
+function summarize(rows, { service, from, to, q } = {}) {
   const allDates = rows.map((r) => r.date).sort();
   const start = from ?? allDates[0];
   const end = to ?? allDates[allDates.length - 1];
@@ -96,10 +97,10 @@ function summarize(rows, { service, from, to } = {}) {
   const prevFrom = addDays(start, -span);
   const hasPrev = allDates[0] <= prevFrom;
 
-  const current = aggregate(filterRows(rows, { service, from: start, to: end }));
-  const previous = hasPrev ? aggregate(filterRows(rows, { service, from: prevFrom, to: prevTo })) : null;
+  const current = aggregate(filterRows(rows, { service, q, from: start, to: end }));
+  const previous = hasPrev ? aggregate(filterRows(rows, { service, q, from: prevFrom, to: prevTo })) : null;
 
-  const services = [...new Set(rows.map((r) => r.service))].filter((s) => !service || s === service);
+  const services = [...new Set(filterRows(rows, { service, q }).map((r) => r.service))];
   const perService = services.map((s) => {
     const cur = aggregate(filterRows(rows, { service: s, from: start, to: end }));
     const prev = hasPrev ? aggregate(filterRows(rows, { service: s, from: prevFrom, to: prevTo })) : null;

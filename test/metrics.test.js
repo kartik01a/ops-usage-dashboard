@@ -59,3 +59,11 @@ test('summarize: no comparison when the range starts at the first day', () => {
   assert.equal(s.range.previous, null);
   assert.equal(s.totals.errorRateChange, null);
 });
+
+test('summarize: search narrows the headline numbers, not just the table', () => {
+  const all = summarize(rows, { from: '2026-10-24', to: '2026-10-30' });
+  const pay = summarize(rows, { from: '2026-10-24', to: '2026-10-30', q: 'pay' });
+  assert.deepEqual(pay.perService.map((s) => s.service), ['payments-api']);
+  assert.ok(pay.totals.requests < all.totals.requests);
+  assert.deepEqual(pay.alerts.map((a) => a.service), ['search']); // banner stays global
+});

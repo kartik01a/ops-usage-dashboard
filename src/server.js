@@ -52,7 +52,7 @@ function createApp(raw = require(DATA_FILE)) {
     const from = f.from && f.from > dates[0] ? f.from : dates[0];
     const to = f.to && f.to < dates[dates.length - 1] ? f.to : dates[dates.length - 1];
     if (from > to) return res.status(400).json({ error: 'range has no data' });
-    res.json(summarize(rows, { service: f.service, from, to }));
+    res.json(summarize(rows, { service: f.service, q: f.q, from, to }));
   });
 
   app.get('/api/issues', (req, res) => res.json({ issues }));

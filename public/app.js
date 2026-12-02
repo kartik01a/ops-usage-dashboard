@@ -180,7 +180,7 @@ async function refresh() {
   $('error').hidden = true;
   try {
     const [summary, usage] = await Promise.all([
-      getJson(`/api/summary?${qs({ service: f.service, from: f.from, to: f.to })}`),
+      getJson(`/api/summary?${qs(f)}`),
       getJson(`/api/usage?${qs(f)}`),
     ]);
     const visible = new Set(usage.rows.map((r) => r.service));
