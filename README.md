@@ -2,6 +2,8 @@
 
 A one-page dashboard for an operations lead who has ten minutes each morning. It covers 30 days of usage for 8 services. The page answers three questions in order: **is anything getting worse? how bad are errors? what is it costing?**
 
+**Live:** https://ops-usage-dashboard-x2m5.onrender.com (free Render instance: the first load after it has been idle can take about 30 seconds)
+
 ![Dashboard screenshot](docs/screenshot.png)
 
 ## Run it
