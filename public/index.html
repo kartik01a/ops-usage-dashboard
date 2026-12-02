@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service health — morning view</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="page-head">
+      <div>
+        <h1>Service health</h1>
+        <p class="sub" id="range-label">Loading…</p>
+      </div>
+    </header>
+
+    <section class="filters" aria-label="Filters">
+      <label>Service
+        <select id="f-service"><option value="">All services</option></select>
+      </label>
+      <label>Period
+        <select id="f-preset">
+          <option value="7">Last 7 days</option>
+          <option value="14">Last 14 days</option>
+          <option value="30">All 30 days</option>
+          <option value="custom">Custom…</option>
+        </select>
+      </label>
+      <label class="custom">From <input type="date" id="f-from"></label>
+      <label class="custom">To <input type="date" id="f-to"></label>
+      <label class="grow">Search
+        <input type="search" id="f-q" placeholder="service or region, e.g. pay, eu-west">
+      </label>
+    </section>
+
+    <p class="error" id="error" hidden></p>
+
+    <section id="alerts" aria-live="polite"></section>
+
+    <section class="kpis" aria-label="Headline numbers">
+      <article class="kpi"><h2>Error rate</h2><p class="value" id="k-err">–</p><p class="delta" id="k-err-d"></p></article>
+      <article class="kpi"><h2 id="k-lat-title">Biggest latency jump</h2><p class="value" id="k-lat">–</p><p class="delta" id="k-lat-d"></p></article>
+      <article class="kpi"><h2>Cost</h2><p class="value" id="k-cost">–</p><p class="delta" id="k-cost-d"></p></article>
+    </section>
+
+    <section class="card">
+      <h2>By service <span class="hint">click a row to focus it · click a header to sort</span></h2>
+      <div class="table-wrap">
+        <table id="table">
+          <thead><tr>
+            <th data-key="service">Service</th>
+            <th data-key="requests" class="num">Requests</th>
+            <th data-key="errorRate" class="num">Error rate</th>
+            <th data-key="errorRateChange" class="num">vs prev</th>
+            <th data-key="p95" class="num">Avg p95</th>
+            <th data-key="p95Change" class="num">vs prev</th>
+            <th data-key="cost" class="num">Cost</th>
+            <th data-key="costPer1k" class="num">$ / 1k req</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="charts">
+      <article class="card"><h2>Daily error rate</h2><div class="chart"><canvas id="c-err" aria-label="Daily error rate by service" role="img"></canvas></div></article>
+      <article class="card"><h2>Daily p95 latency (ms)</h2><div class="chart"><canvas id="c-p95" aria-label="Daily p95 latency by service" role="img"></canvas></div></article>
+    </section>
+
+    <section class="card">
+      <h2>Data quality <span class="hint">problems in the source file and what the API did about them</span></h2>
+      <ul id="issues"></ul>
+    </section>
+  </main>
+</body>
+</html>
